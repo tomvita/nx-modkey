@@ -3,7 +3,8 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-#define DEFAULT_NRO "sdmc:/hbmenu.nro"
+#define DEFAULT_NRO "sdmc:/switch/breeze/breeze.nro"
+#define NEXT_NRO "sdmc:/hbmenu.nro"
 
 const char g_noticeText[] =
     "nx-hbloader " VERSION "\0"
@@ -377,6 +378,10 @@ void loadNro(void)
 
     // Reset NRO path to load hbmenu by default next time.
     g_nextNroPath[0] = '\0';
+    {
+        memcpy(g_nextNroPath, NEXT_NRO, sizeof(NEXT_NRO));
+        memcpy(g_nextArgv,    NEXT_NRO, sizeof(NEXT_NRO));
+    }
 
     if (read(fd, start, sizeof(*start)) != sizeof(*start))
         diagAbortWithResult(MAKERESULT(Module_HomebrewLoader, 4));
