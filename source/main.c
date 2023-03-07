@@ -3,7 +3,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-#define DEFAULT_NRO "sdmc:/switch/breeze/breeze.nro"
+#define DEFAULT_NRO "sdmc:/switch/breeze/hbmenu.nro"
 #define NEXT_NRO "sdmc:/hbmenu.nro"
 
 const char g_noticeText[] =
